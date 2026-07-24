@@ -77,3 +77,9 @@ export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS"'
   --color=border:#808080,label:#C586C0,query:#d4d4d4'
 
 export BAT_THEME="Visual Studio Dark+"
+
+# WezTerm shell integration: OSC 7 (so new tabs/panes inherit the cwd) and
+# OSC 133 (so WezTerm knows where each command's output starts and ends).
+if [[ "$TERM_PROGRAM" == "WezTerm" && -f /Applications/WezTerm.app/Contents/Resources/wezterm.sh ]]; then
+  source /Applications/WezTerm.app/Contents/Resources/wezterm.sh
+fi
